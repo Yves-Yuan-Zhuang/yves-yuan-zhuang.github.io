@@ -1,0 +1,191 @@
+@font-face{font-family:"Diphylleia";src:url(fonts/diphylleia.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Noto Serif SC";font-weight:300;src:url(fonts/noto-serif-sc-300.woff2) format("woff2");font-display:swap}
+
+:root{
+  --ground:#f1f4f4; --sky:#dde4e6; --ink:#22323a; --slate:#4f6872;
+  --rain:#a7b7bc; --sea:#86a0a9; --lamp:#f3c02b;
+  --edge:max(64px,(100vw - 1500px)/2);
+  --axis:clamp(220px,21vw,380px);   /* left column: headings, labels, years */
+  --gap:48px;
+  --clear:max(0px,190px - var(--edge));   /* keeps text off the corner navigation */
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 18px/1.75 "Diphylleia","Noto Serif SC","Songti SC",serif}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0;padding:0;font-weight:400}
+ol,ul{list-style:none}
+a{color:inherit;text-decoration:none;transition:color .2s}
+a:hover{color:var(--slate)}
+a:focus-visible{outline:2px solid var(--slate);outline-offset:4px}
+.line{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}
+.quiet{color:var(--slate)}
+.keep{white-space:nowrap}
+[lang=zh-Hans]{font-weight:300}
+
+/* First screen: rain, mountain, sea, one lamp */
+.home{--air:color-mix(in srgb,var(--ground) calc(var(--p,0)*100%),var(--sky))}
+.top{display:flex;min-height:min(1100px,100vh);background:var(--air)}
+.view{flex:1 1 auto;min-width:0;position:relative}
+.view svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.side{flex:0 0 auto;width:min-content;padding:40px 48px 52px 40px;display:flex;flex-direction:column;justify-content:space-between;gap:48px}
+.side nav a{display:block;padding:9px 0;width:max-content}
+.side h1{font-size:46px;line-height:1.1;white-space:nowrap}
+.role{margin-top:16px;max-width:320px;line-height:1.55;text-wrap:pretty}
+.links{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:14px}
+.links a{padding:7px 0}
+.icons{gap:0 8px;margin-left:-10px}
+.icons a{padding:10px}
+.icons svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+
+/* Scrolling holds the picture while the rain clears and the light sets,
+   then the same sea runs on into the page and thins out */
+#rain{opacity:calc(1 - .8*var(--p,0))}
+#hill{opacity:calc(1 - .3*var(--p,0))}
+.tide{height:42vh;min-height:260px;background:linear-gradient(var(--air),var(--ground) 80%)}
+.tide svg{display:block;width:100%;height:100%;-webkit-mask-image:linear-gradient(#000 15%,transparent);mask-image:linear-gradient(#000 15%,transparent)}
+@media (min-width:901px) and (min-height:680px) and (prefers-reduced-motion:no-preference){
+  .top{min-height:170vh;align-items:flex-start}
+  .view,.side{position:sticky;top:0;height:100vh}
+}
+
+/* Sections */
+section{padding:150px var(--edge) 0;scroll-margin-top:-60px}
+section>h2{font-size:34px;line-height:1.2;margin-bottom:60px}
+main,.back+main{--text:minmax(0,900px)}
+.intro,.row,.split,.page article{display:grid;grid-template-columns:var(--axis) var(--text);column-gap:var(--gap)}
+.intro,.rows,.split,.poems,.page article{margin-right:var(--clear)}
+.intro{row-gap:26px;font-size:20px;line-height:1.85}
+.intro p{grid-column:2}
+.intro p:first-child{grid-column:1;grid-row:1/span 2;font-size:27px;line-height:1.5;text-wrap:balance}
+.rows{display:grid;gap:56px}
+.row{row-gap:8px}
+.row>:first-child{color:var(--slate);line-height:1.75}
+.row .stack{display:grid;gap:36px}
+h3{font-size:23px;line-height:1.45;text-wrap:pretty}
+h3+p{margin-top:8px}
+h3+.zh{margin-top:6px}
+.zh{text-wrap:balance}
+.zh+p{margin-top:6px}
+@media (min-width:1280px){.zh{font-size:16px;white-space:nowrap}}
+@media (min-width:1340px){.zh{font-size:17px}}
+.about .row div p+p{margin-top:14px}
+.about{padding-top:40px}
+.about .rows{margin-top:80px;gap:36px}
+.titles{display:grid;gap:34px;font-size:27px;line-height:1.5}
+.split h2{font-size:34px;line-height:1.2;margin-bottom:14px}
+.split .quiet{text-wrap:balance}
+
+/* Poem titles stand upright, falling to different depths like the rain */
+.poems{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));row-gap:48px}
+.poems li{justify-self:start;writing-mode:vertical-rl;white-space:nowrap;font-size:21px;line-height:1.4;letter-spacing:.12em}
+.poems .en,.poem h1 span.en.en{text-orientation:sideways}
+.poems .en{display:block;margin-right:3px;font-size:15px;line-height:1.35;letter-spacing:0;color:var(--slate)}
+.poems li:nth-child(5n+2){margin-top:26px}
+.poems li:nth-child(5n+3){margin-top:52px}
+.poems li:nth-child(5n+4){margin-top:13px}
+.poems li:nth-child(5n){margin-top:39px}
+#poems h2{margin-bottom:14px}
+#poems .note{margin-bottom:60px}
+.poems a{display:block;padding:0 10px;margin:0 -10px;text-decoration:underline transparent 1px;text-underline-offset:7px;transition:color .2s,text-decoration-color .2s}
+.poems a:hover{text-decoration-color:currentColor}
+.more{margin-top:56px}
+.more a{display:inline-block;padding:9px 0}
+
+footer{padding:150px var(--edge) 120px}
+footer .links{margin:0 0 0 -10px}
+
+/* Navigation that settles in the lower right corner */
+.corner{position:fixed;z-index:5;right:48px;bottom:36px;display:flex;flex-direction:column;align-items:flex-end}
+.corner a{display:flex;align-items:center;gap:12px;padding:8px 0}
+.corner a::before{content:"";width:8px;height:13px;background:transparent;transition:background .3s}
+.corner a.on::before{background:var(--lamp)}
+.home .corner{opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.home .corner.show{opacity:1;visibility:visible}
+
+/* Inner pages */
+.back{display:block;padding:40px var(--edge) 0;font-size:24px;line-height:1.4}
+.page{padding:110px var(--edge) 0}
+.page h1{font-size:56px;line-height:1.15}
+.page h1+p{margin-top:18px;font-size:20px;color:var(--slate)}
+.page article{padding-top:110px}
+.page article h2{font-size:26px;line-height:1.45;text-wrap:balance}
+.page article p{font-size:20px;line-height:1.95;margin-top:-4px;text-wrap:pretty}
+.page .year{padding-top:92px}
+.page .year h2{font-size:24px;color:var(--slate);margin-bottom:40px}
+
+.page.essay h1{max-width:900px;font-size:40px;line-height:1.35;text-wrap:balance}
+.page.essay article{display:block;max-width:900px;padding-top:64px}
+
+/* A single poem: the title stands upright, the lines run beside it */
+.poem{--axis:180px;--text:minmax(0,1060px);display:grid;grid-template-columns:var(--axis) var(--text);column-gap:var(--gap);align-items:start;word-spacing:.3em}
+.poem h1{writing-mode:vertical-rl;font-size:34px;line-height:1.7;letter-spacing:.14em;justify-self:start;margin-left:-12px}
+.poem h1 span{display:block;white-space:nowrap}
+.poem h1 span+span{margin-top:2em}
+.poem h1 span.en.en{margin:0 4px 0 0;font-size:19px;line-height:1.5;letter-spacing:0;color:var(--slate)}
+.page.poem article{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;row-gap:42px;padding:0;font-size:21px;line-height:2}
+.page.poem article p{font-size:inherit;line-height:inherit;margin:0;text-wrap:wrap}
+.zh-text,.en-text{display:grid;grid-template-rows:subgrid;grid-row:1/span var(--n)}
+.en-text{grid-column:2;font-size:18px;line-height:42px;word-spacing:normal}
+.zh-text{font-size:19px;line-height:42px}
+.poem article span{display:block;padding-left:1em;text-indent:-1em}
+.poem [lang=en]{word-spacing:normal}
+.page.poem .date{font-size:17px;padding-top:14px}
+.request{margin-top:72px;max-width:900px}
+#journal .request{margin-top:14px}
+.turn{grid-column:2;display:flex;flex-wrap:wrap;gap:28px 72px;margin-top:110px;margin-right:var(--clear)}
+.turn a{padding:6px 0}
+.turn span{display:block;font-size:16px}
+
+@media (max-width:1240px){
+  .corner{right:28px}
+  .poems{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}
+  .page.poem article{grid-template-columns:minmax(0,1fr)}
+  .zh-text,.en-text{grid-column:1;grid-row:auto;grid-template-rows:none;row-gap:34px}
+  .en-text{margin-top:30px}
+}
+@media (max-width:900px){
+  :root{--edge:24px;--clear:0px}
+  .intro,.row,.split,.page article{grid-template-columns:minmax(0,1fr)}
+  .intro p,.intro p:first-child{grid-column:1;grid-row:auto}
+  .split{row-gap:40px}
+  body{padding-bottom:56px}
+  .top{flex-direction:column;min-height:0}
+  .side{order:-1;flex:none;width:auto;padding:24px 24px 36px;gap:56px}
+  .side nav{display:flex;flex-wrap:wrap;gap:0 22px}
+  .side h1{font-size:42px}
+  .view{height:58vh;min-height:360px;flex:none}
+  section{padding-top:96px;scroll-margin-top:-40px}
+  section>h2{margin-bottom:40px}
+  #poems .note{margin-bottom:40px}
+  .tide{height:30vh;min-height:200px}
+  .about{padding-top:24px}
+  .about .rows{margin-top:56px}
+  .intro{font-size:18px}
+  .intro p:first-child,.titles{font-size:23px}
+  h3{font-size:21px}
+  footer{padding:96px var(--edge) 48px}
+  .back{padding-top:24px}
+  .page{padding-top:72px}
+  .page h1{font-size:42px}
+  .page.essay h1{font-size:29px}
+  .page.essay article{padding-top:44px}
+  .page article,.page .year{padding-top:72px}
+  .page article h2{font-size:26px;margin-bottom:22px}
+  .page article p{font-size:18px;line-height:1.85}
+  .poem{grid-template-columns:minmax(0,1fr);row-gap:44px}
+  .poem h1{writing-mode:horizontal-tb;font-size:29px;line-height:1.5;letter-spacing:.06em;margin-left:0}
+  .poem h1 span{white-space:normal}
+  .poem h1 span+span{margin-top:0}
+  .poem h1 span.en.en{margin:10px 0 0;font-size:20px}
+  .page.poem article{padding:0;font-size:19px}
+  .zh-text,.en-text{line-height:36px}
+  .en-text{font-size:18px}
+  .turn{grid-column:1;margin-top:44px}
+  .poems{display:flex;flex-wrap:wrap;gap:34px 18px}
+  .poems li{font-size:19px}
+  .corner{left:0;right:0;bottom:0;flex-direction:row;justify-content:space-between;padding:4px 18px;background:var(--ground)}
+  .corner a{font-size:15px;gap:6px;padding:11px 0}
+  .corner a::before{width:5px;height:10px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{.corner,.view,.tide{display:none}.top{min-height:0}}
